@@ -1,0 +1,42 @@
+.cabecalho-relatorio {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 3px solid var(--oc-ambar);
+}
+
+.cabecalho-relatorio img {
+  border-radius: 8px;
+}
+
+.dados-relatorio {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .35rem 1.25rem;
+  margin: 0;
+  font-size: .95rem;
+}
+
+.dados-relatorio dt { font-weight: 600; }
+.dados-relatorio dd { margin: 0; }
+
+@media print {
+  .documento-relatorio { border: 0; box-shadow: none; }
+  .documento-relatorio > .card-body { padding: 0 !important; }
+
+  .documento-relatorio .card {
+    border: 1px solid #ccc;
+    box-shadow: none;
+  }
+
+  .grid-indicadores { grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+  .indicador { padding: .6rem; gap: .5rem; }
+  .indicador-icone { display: none; }
+  .indicador-valor { font-size: 1.1rem; }
+
+  tr { break-inside: avoid; }
+
+  @page { margin: 1.5cm; }
+}

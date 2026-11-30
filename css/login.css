@@ -1,0 +1,15 @@
+.dica-demo {
+  background: var(--oc-ambar-claro);
+  border-left: 4px solid var(--oc-ambar);
+  border-radius: 8px;
+  font-size: .875rem;
+}
+
+.dica-demo code {
+  color: #7A2E00;
+  font-weight: 600;
+}
+
+[data-bs-theme="dark"] .dica-demo code {
+  color: #FFD36B;
+}

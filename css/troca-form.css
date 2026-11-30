@@ -1,0 +1,7 @@
+.card-veiculo .lista-dados {
+  margin-top: 0;
+}
+
+.card-veiculo dd {
+  text-transform: capitalize;
+}

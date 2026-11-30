@@ -1,0 +1,12 @@
+.card-receita {
+  border-left: 4px solid var(--oc-verde);
+}
+
+.card-receita .indicador-valor {
+  color: var(--oc-verde-escuro);
+  font-size: 2rem;
+}
+
+[data-bs-theme="dark"] .card-receita .indicador-valor {
+  color: #6FD39A;
+}

@@ -1,0 +1,9 @@
+#switchTema {
+  width: 3em;
+  height: 1.5em;
+  cursor: pointer;
+}
+
+.card-perigo {
+  border-color: rgba(220, 53, 69, .35);
+}
