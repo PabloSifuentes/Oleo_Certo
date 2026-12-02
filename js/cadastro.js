@@ -16,9 +16,7 @@ UI.aplicarMascara(campoCnpj, 'cnpj');
 UI.aplicarMascara(campoCep, 'cep');
 UI.aplicarMascara(campo('telefone'), 'telefone');
 
-formCadastro.querySelectorAll('input').forEach(input => {
-  input.addEventListener('input', () => UI.limparInvalido(input));
-});
+UI.limparErroAoDigitar(formCadastro);
 
 campoCnpj.addEventListener('input', () => {
   fieldsetDados.disabled = true;

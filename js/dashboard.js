@@ -15,7 +15,7 @@ const concluidas = coletas.filter(c => c.status === 'Concluída');
 const receita = concluidas.reduce((soma, c) => soma + Number(c.valorRecebido), 0);
 
 const litrosColetados = concluidas.reduce((soma, c) => soma + Number(c.volumeReal), 0);
-const aguaProtegida = litrosColetados * 1000000;
+const aguaProtegida = Dados.aguaProtegida(litrosColetados);
 
 const cards = [
   {
@@ -40,22 +40,13 @@ const cards = [
   }
 ];
 
-document.getElementById('indicadores').innerHTML = cards.map(card => `
-  <div class="card indicador">
-    <div class="indicador-icone ${card.cor}"><i class="bi ${card.icone}" aria-hidden="true"></i></div>
-    <div>
-      <div class="indicador-rotulo">${card.rotulo}</div>
-      <div class="indicador-valor">${card.valor}</div>
-      <div class="small text-body-secondary">${card.detalhe}</div>
-    </div>
-  </div>`).join('');
+document.getElementById('indicadores').innerHTML = cards.map(card => UI.cardIndicador(card)).join('');
 
 document.getElementById('gaugeTambor').innerHTML = UI.gaugeTambor(nivel);
 
-const livre = Math.max(nivel.capacidade - nivel.litros, 0);
 document.getElementById('textoTambor').textContent = nivel.emAlerta
-  ? `Atenção: restam apenas ${UI.formatarLitros(livre)} livres.`
-  : `Ainda cabem ${UI.formatarLitros(livre)} no tambor.`;
+  ? `Atenção: restam apenas ${UI.formatarLitros(nivel.livre)} livres.`
+  : `Ainda cabem ${UI.formatarLitros(nivel.livre)} no tambor.`;
 
 const meses = [];
 for (let i = 5; i >= 0; i--) {

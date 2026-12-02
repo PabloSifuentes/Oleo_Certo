@@ -4,10 +4,7 @@ let tabelaColetas = null;
 
 const coletoraDa = (coleta) => coletorasCadastradas.find(c => c.id === coleta.coletoraId) || {};
 
-const valorEstimado = (coleta) => {
-  const coletora = coletoraDa(coleta);
-  return coletora.pagaOleo ? coleta.volumeEstimado * coletora.valorLitro : 0;
-};
+const valorEstimado = (coleta) => Dados.calcularReceita(coleta.volumeEstimado, coletoraDa(coleta));
 
 function montarTabelaColetas() {
   if (tabelaColetas) tabelaColetas.destroy();
@@ -138,7 +135,7 @@ function abrirModalConcluir(coleta) {
 campoVolumeReal.addEventListener('input', () => {
   const coletora = coletoraDa(coletaEmConclusao);
   if (coletora.pagaOleo) {
-    campoValorRecebido.value = ((Number(campoVolumeReal.value) || 0) * coletora.valorLitro).toFixed(2);
+    campoValorRecebido.value = Dados.calcularReceita(campoVolumeReal.value, coletora).toFixed(2);
   }
   atualizarDicaValor();
   atualizarDicaSaldo();
@@ -165,9 +162,7 @@ function atualizarDicaValor() {
 
 document.getElementById('modalConcluir').addEventListener('shown.bs.modal', () => campoCertificado.focus());
 
-formConcluir.querySelectorAll('input').forEach(input => {
-  input.addEventListener('input', () => UI.limparInvalido(input));
-});
+UI.limparErroAoDigitar(formConcluir);
 
 formConcluir.addEventListener('submit', (evento) => {
   evento.preventDefault();

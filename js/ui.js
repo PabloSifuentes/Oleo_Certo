@@ -37,13 +37,14 @@ const UI = {
   },
 
   toastDepois(mensagem, tipo = 'sucesso') {
-    sessionStorage.setItem('oleocerto_flash', JSON.stringify({ mensagem, tipo }));
+    if (typeof semSessao !== 'undefined' && semSessao) return;
+    sessionStorage.setItem(CHAVE_AVISO, JSON.stringify({ mensagem, tipo }));
   },
 
   mostrarToastPendente() {
-    const texto = sessionStorage.getItem('oleocerto_flash');
+    const texto = sessionStorage.getItem(CHAVE_AVISO);
     if (texto) {
-      sessionStorage.removeItem('oleocerto_flash');
+      sessionStorage.removeItem(CHAVE_AVISO);
       const { mensagem, tipo } = JSON.parse(texto);
       this.toast(mensagem, tipo);
     }
@@ -102,23 +103,6 @@ const UI = {
     }
   },
 
-  mostrarCarregando(texto = 'Carregando...') {
-    if (document.getElementById('carregandoTela')) return;
-    const div = document.createElement('div');
-    div.id = 'carregandoTela';
-    div.className = 'carregando-tela';
-    div.innerHTML = `
-      <div class="bg-body rounded-3 p-4 d-flex align-items-center gap-3 shadow">
-        <div class="spinner-border text-warning" aria-hidden="true"></div>
-        <strong role="status">${texto}</strong>
-      </div>`;
-    document.body.appendChild(div);
-  },
-
-  esconderCarregando() {
-    document.getElementById('carregandoTela')?.remove();
-  },
-
   alerta(container, mensagem, tipo = 'danger') {
     const icones = { danger: 'bi-x-octagon', warning: 'bi-exclamation-triangle', success: 'bi-check-circle', info: 'bi-info-circle' };
     container.innerHTML = `
@@ -158,6 +142,13 @@ const UI = {
 
   limparValidacao(form) {
     form.querySelectorAll('.is-invalid').forEach(campo => this.limparInvalido(campo));
+  },
+
+  limparErroAoDigitar(container) {
+    container.querySelectorAll('input, select, textarea').forEach(campo => {
+      campo.addEventListener('input', () => this.limparInvalido(campo));
+      campo.addEventListener('change', () => this.limparInvalido(campo));
+    });
   },
 
   validarEmail(email) {
@@ -237,6 +228,18 @@ const UI = {
     if (numero >= 1e9) return `${(numero / 1e9).toLocaleString('pt-BR', umDecimal)} bilhões`;
     if (numero >= 1e6) return `${(numero / 1e6).toLocaleString('pt-BR', umDecimal)} milhões`;
     return numero.toLocaleString('pt-BR');
+  },
+
+  cardIndicador({ icone, cor, rotulo, valor, detalhe }) {
+    return `
+      <div class="card indicador">
+        <div class="indicador-icone ${cor}"><i class="bi ${icone}" aria-hidden="true"></i></div>
+        <div>
+          <div class="indicador-rotulo">${rotulo}</div>
+          <div class="indicador-valor">${valor}</div>
+          <div class="small text-body-secondary">${detalhe}</div>
+        </div>
+      </div>`;
   },
 
   badgeStatus(status) {

@@ -17,11 +17,16 @@ const ehPaginaInterna = !PAGINAS_PUBLICAS.includes(paginaAtual);
 
 document.documentElement.setAttribute('data-bs-theme', Dados.getConfig().tema);
 
-if (ehPaginaInterna && !Dados.getSessao()) {
+const semSessao = ehPaginaInterna && !Dados.getSessao();
+
+if (semSessao) {
+  document.documentElement.style.visibility = 'hidden';
   window.location.replace('login.html');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (semSessao) return;
+
   if (ehPaginaInterna) {
     adicionarLinkPularConteudo();
     montarMenu();
@@ -169,6 +174,6 @@ function montarRodape() {
 
 function sair() {
   Dados.encerrarSessao();
-  UI.toastDepois('Sessão encerrada', 'info');
+  UI.toastDepois('Sessão encerrada.', 'info');
   window.location.href = 'login.html';
 }

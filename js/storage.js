@@ -9,12 +9,24 @@ const CHAVES = {
 
 const CHAVE_SESSAO = 'oleocerto_sessao';
 
+const CHAVE_AVISO = 'oleocerto_flash';
+
+const CONFIG_PADRAO = { capacidadeTambor: 200, alertaPercentual: 80, tema: 'light' };
+
+const LITROS_AGUA_POR_LITRO_OLEO = 1000000;
+
 const USUARIO_DEMO = { email: 'demo@oleocerto.com', senha: '123456' };
 
 const Dados = {
   ler(chave, padrao = null) {
     const texto = localStorage.getItem(chave);
-    return texto ? JSON.parse(texto) : padrao;
+    if (!texto) return padrao;
+    try {
+      return JSON.parse(texto);
+    } catch (erro) {
+      console.error(`Dado inválido em ${chave}:`, erro);
+      return padrao;
+    }
   },
 
   gravar(chave, valor) {
@@ -40,8 +52,10 @@ const Dados = {
   },
 
   getConfig() {
-    const padrao = { capacidadeTambor: 200, alertaPercentual: 80, tema: 'light' };
-    return { ...padrao, ...this.ler(CHAVES.config, {}) };
+    const config = { ...CONFIG_PADRAO, ...this.ler(CHAVES.config, {}) };
+    if (!(Number(config.capacidadeTambor) > 0)) config.capacidadeTambor = CONFIG_PADRAO.capacidadeTambor;
+    if (!(Number(config.alertaPercentual) > 0)) config.alertaPercentual = CONFIG_PADRAO.alertaPercentual;
+    return config;
   },
 
   salvarConfig(config) {
@@ -100,12 +114,22 @@ const Dados = {
     return {
       litros,
       capacidade: config.capacidadeTambor,
+      livre: Math.max(config.capacidadeTambor - litros, 0),
       percentual,
+      alertaPercentual: config.alertaPercentual,
       emAlerta: percentual >= config.alertaPercentual,
       ultimaColeta,
       saldoAnterior: Math.round(saldoAnterior * 10) / 10,
       trocasDesdeColeta
     };
+  },
+
+  calcularReceita(volume, coletora) {
+    return coletora && coletora.pagaOleo ? (Number(volume) || 0) * Number(coletora.valorLitro) : 0;
+  },
+
+  aguaProtegida(litrosColetados) {
+    return (Number(litrosColetados) || 0) * LITROS_AGUA_POR_LITRO_OLEO;
   },
 
   getSessao() {
@@ -249,7 +273,7 @@ const Dados = {
     this.salvarColetoras(coletoras);
     this.salvarTrocas(trocas);
     this.salvarColetas(coletas);
-    this.salvarConfig({ capacidadeTambor: 200, alertaPercentual: 80, tema: temaAtual });
+    this.salvarConfig({ ...CONFIG_PADRAO, tema: temaAtual });
     localStorage.setItem(CHAVES.seed, 'sim');
   }
 };

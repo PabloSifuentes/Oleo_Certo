@@ -3,12 +3,12 @@ const corpoTrocas = document.getElementById('corpoTrocas');
 corpoTrocas.innerHTML = Dados.getTrocas().map(t => `
   <tr data-id="${t.id}">
     <td data-order="${t.data}">${UI.formatarData(t.data)}</td>
-    <td><span class="badge bg-body-secondary text-body border fs-6 placa">${t.placa}</span></td>
+    <td><span class="badge bg-body-secondary text-body border placa">${t.placa}</span></td>
     <td>${t.marca} ${t.modelo}</td>
     <td>${t.ano}</td>
     <td class="text-end" data-order="${t.km}">${Number(t.km).toLocaleString('pt-BR')} km</td>
     <td class="text-end" data-order="${t.litros}">${UI.formatarLitros(t.litros)}</td>
-    <td class="text-end coluna-acoes">
+    <td class="text-end text-nowrap">
       <a href="troca-form.html?id=${t.id}" class="btn btn-sm btn-outline-secondary"
          aria-label="Editar troca da placa ${t.placa}" title="Editar">
         <i class="bi bi-pencil" aria-hidden="true"></i>

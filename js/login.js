@@ -15,12 +15,8 @@ btnOlho.addEventListener('click', () => {
   btnOlho.setAttribute('aria-pressed', String(!mostrando));
 });
 
-[campoEmail, campoSenha].forEach(campo => {
-  campo.addEventListener('input', () => {
-    UI.limparInvalido(campo);
-    UI.limparAlerta(alertaLogin);
-  });
-});
+UI.limparErroAoDigitar(form);
+form.addEventListener('input', () => UI.limparAlerta(alertaLogin));
 
 form.addEventListener('submit', (evento) => {
   evento.preventDefault();

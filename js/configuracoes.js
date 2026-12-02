@@ -56,12 +56,8 @@ campo('dadosFixos').innerHTML = `
   <strong>Razão social:</strong> ${oficina.razaoSocial}<br>
   <strong>Cidade:</strong> ${oficina.cidade}/${oficina.uf}`;
 
-formOficina.querySelectorAll('input').forEach(input => {
-  input.addEventListener('input', () => UI.limparInvalido(input));
-});
-formTambor.querySelectorAll('input').forEach(input => {
-  input.addEventListener('input', () => UI.limparInvalido(input));
-});
+UI.limparErroAoDigitar(formOficina);
+UI.limparErroAoDigitar(formTambor);
 
 formOficina.addEventListener('submit', (evento) => {
   evento.preventDefault();

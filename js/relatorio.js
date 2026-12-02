@@ -32,20 +32,16 @@ function gerarRelatorio(inicio, fim) {
     .map(([rotulo, valor]) => `<dt>${rotulo}</dt><dd>${valor}</dd>`).join('');
 
   const totais = [
-    ['bi-droplet-half', 'ambar', 'Óleo gerado', UI.formatarLitros(litrosGerados), `${trocas.length} trocas registradas`],
-    ['bi-recycle', 'verde', 'Óleo destinado', UI.formatarLitros(litrosColetados), `${coletas.length} coletas com certificado`],
-    ['bi-cash-coin', 'grafite', 'Receita', UI.formatarMoeda(receita), 'valor recebido das coletoras'],
-    ['bi-water', 'verde-cheio', 'Água protegida', `${UI.formatarNumeroGrande(litrosColetados * 1000000)} L`, '1 L de óleo = 1 milhão de L de água']
+    { icone: 'bi-droplet-half', cor: 'ambar', rotulo: 'Óleo gerado',
+      valor: UI.formatarLitros(litrosGerados), detalhe: `${trocas.length} trocas registradas` },
+    { icone: 'bi-recycle', cor: 'verde', rotulo: 'Óleo destinado',
+      valor: UI.formatarLitros(litrosColetados), detalhe: `${coletas.length} coletas com certificado` },
+    { icone: 'bi-cash-coin', cor: 'verde', rotulo: 'Receita com o óleo',
+      valor: UI.formatarMoeda(receita), detalhe: 'valor recebido das coletoras' },
+    { icone: 'bi-water', cor: 'verde-cheio', rotulo: 'Água protegida',
+      valor: `${UI.formatarNumeroGrande(Dados.aguaProtegida(litrosColetados))} L`, detalhe: '1 L de óleo = 1 milhão de L de água' }
   ];
-  document.getElementById('totaisRelatorio').innerHTML = totais.map(([icone, cor, rotulo, valor, detalhe]) => `
-    <div class="card indicador">
-      <div class="indicador-icone ${cor}"><i class="bi ${icone}" aria-hidden="true"></i></div>
-      <div>
-        <div class="indicador-rotulo">${rotulo}</div>
-        <div class="indicador-valor">${valor}</div>
-        <div class="small text-body-secondary">${detalhe}</div>
-      </div>
-    </div>`).join('');
+  document.getElementById('totaisRelatorio').innerHTML = totais.map(card => UI.cardIndicador(card)).join('');
 
   const corpo = document.getElementById('corpoRelatorio');
   if (coletas.length === 0) {
@@ -81,7 +77,7 @@ function gerarRelatorio(inicio, fim) {
     `Relatório gerado pelo ÓleoCerto em ${new Date().toLocaleString('pt-BR')}.`;
 }
 
-[campoInicio, campoFim].forEach(campo => campo.addEventListener('input', () => UI.limparInvalido(campo)));
+UI.limparErroAoDigitar(formFiltro);
 
 formFiltro.addEventListener('submit', (evento) => {
   evento.preventDefault();

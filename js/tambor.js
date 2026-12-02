@@ -1,16 +1,14 @@
 const nivel = Dados.getNivelTambor();
-const config = Dados.getConfig();
 
 UI.alertaTambor(document.getElementById('alertaTambor'), nivel);
 
 document.getElementById('gaugeTambor').innerHTML = UI.gaugeTambor(nivel);
 
-const livre = Math.max(nivel.capacidade - nivel.litros, 0);
 const resumo = [
   ['Nível atual', UI.formatarLitros(nivel.litros)],
   ['Capacidade', UI.formatarLitros(nivel.capacidade)],
-  ['Espaço livre', UI.formatarLitros(livre)],
-  ['Alerta a partir de', `${config.alertaPercentual}%`],
+  ['Espaço livre', UI.formatarLitros(nivel.livre)],
+  ['Alerta a partir de', `${nivel.alertaPercentual}%`],
   ['Última coleta concluída', UI.formatarData(nivel.ultimaColeta)]
 ];
 document.getElementById('resumoTambor').innerHTML = resumo
@@ -20,7 +18,7 @@ document.getElementById('resumoTambor').innerHTML = resumo
 const corBarra = { ok: 'bg-success', atencao: 'bg-warning', perigo: 'bg-danger' }[UI.corDoTambor(nivel)];
 
 document.getElementById('barraTambor').innerHTML = `
-  <span class="marca-alerta" style="left: ${config.alertaPercentual}%">Alerta ${config.alertaPercentual}%</span>
+  <span class="marca-alerta" style="left: ${nivel.alertaPercentual}%">Alerta ${nivel.alertaPercentual}%</span>
   <div class="progress" role="progressbar" aria-label="Nível do tambor"
        aria-valuenow="${nivel.percentual}" aria-valuemin="0" aria-valuemax="100">
     <div class="progress-bar ${corBarra} fw-semibold" style="width: ${Math.min(nivel.percentual, 100)}%">

@@ -25,7 +25,7 @@ function montarTabelaColetoras() {
            aria-label="Editar ${c.razaoSocial}" title="Editar">
           <i class="bi bi-pencil" aria-hidden="true"></i>
         </a>
-        <button type="button" class="btn btn-sm btn-outline-warning btn-situacao"
+        <button type="button" class="btn btn-sm btn-outline-primary btn-situacao"
                 aria-label="${c.ativa ? 'Inativar' : 'Reativar'} ${c.razaoSocial}"
                 title="${c.ativa ? 'Inativar' : 'Reativar'}">
           <i class="bi ${c.ativa ? 'bi-pause-circle' : 'bi-play-circle'}" aria-hidden="true"></i>

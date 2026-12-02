@@ -66,7 +66,7 @@ function atualizarReceita() {
     return;
   }
 
-  elValor.textContent = UI.formatarMoeda(volume * coletora.valorLitro);
+  elValor.textContent = UI.formatarMoeda(Dados.calcularReceita(volume, coletora));
   elCalculo.textContent = `${UI.formatarLitros(volume)} × ${UI.formatarMoeda(coletora.valorLitro)}/L`;
 }
 
@@ -74,10 +74,7 @@ selectColetora.addEventListener('change', atualizarReceita);
 campoVolume.addEventListener('input', atualizarReceita);
 atualizarReceita();
 
-[selectColetora, campoData, campoVolume].forEach(campo => {
-  campo.addEventListener('input', () => UI.limparInvalido(campo));
-  campo.addEventListener('change', () => UI.limparInvalido(campo));
-});
+UI.limparErroAoDigitar(formColeta);
 
 formColeta.addEventListener('submit', (evento) => {
   evento.preventDefault();
@@ -127,7 +124,9 @@ function validarColeta() {
   if (!selectColetora.value) erro(selectColetora, 'Escolha a coletora.');
 
   if (!campoData.value) erro(campoData, 'Informe a data desejada.');
-  else if (campoData.value < campoData.min) erro(campoData, 'A data não pode ser anterior a hoje.');
+  else if (campoData.value < campoData.min) {
+    erro(campoData, coletaEditada ? 'A data não pode ser anterior à solicitação.' : 'A data não pode ser anterior a hoje.');
+  }
 
   const volume = Number(campoVolume.value);
   if (!volume || volume <= 0) erro(campoVolume, 'Informe o volume estimado em litros.');

@@ -35,7 +35,6 @@ const APIs = {
         cep: String(json.cep || ''),
         logradouro: [json.descricao_tipo_de_logradouro, json.logradouro].filter(Boolean).join(' '),
         numero: json.numero || '',
-        complemento: json.complemento || '',
         bairro: json.bairro || '',
         cidade: json.municipio || '',
         uf: json.uf || ''

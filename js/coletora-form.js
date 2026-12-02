@@ -38,9 +38,7 @@ UI.aplicarMascara(campoCnpj, 'cnpj');
 UI.aplicarMascara(campo('cep'), 'cep');
 UI.aplicarMascara(campo('telefone'), 'telefone');
 
-formColetora.querySelectorAll('input').forEach(input => {
-  input.addEventListener('input', () => UI.limparInvalido(input));
-});
+UI.limparErroAoDigitar(formColetora);
 
 campoCnpj.addEventListener('input', () => {
   fieldsetDados.disabled = true;
@@ -145,7 +143,7 @@ function validarColetora() {
   });
 
   if (UI.somenteNumeros(campo('telefone').value).length < 10) erro('telefone', 'Informe o telefone com DDD.');
-  if (!UI.validarEmail(campo('email').value)) erro('email', 'Digite um e-mail válido.');
+  if (!UI.validarEmail(campo('email').value)) erro('email', 'Digite um e-mail válido. Ex.: coleta@empresa.com.br');
   if (UI.somenteNumeros(campo('cep').value).length !== 8) erro('cep', 'O CEP deve ter 8 dígitos.');
   if (!/^[A-Za-z]{2}$/.test(campo('uf').value.trim())) erro('uf', 'Use a sigla com 2 letras.');
 

@@ -35,6 +35,9 @@ Depois acesse <http://localhost:5500>.
 **Opção 3: GitHub Pages**
 Todos os caminhos são relativos. O GitHub Pages abre o `index.html` na raiz do site, e ele apenas encaminha para o `login.html`. Basta publicar a pasta em um repositório e ativar o GitHub Pages (branch `main`, pasta raiz).
 
+- Repositório: <https://github.com/PabloSifuentes/Oleo_Certo>
+- Site publicado: <https://pablosifuentes.github.io/Oleo_Certo/>
+
 > É preciso ter internet: Bootstrap, DataTables, Chart.js, fontes e as APIs vêm de CDNs ou serviços online.
 
 ---
@@ -155,14 +158,14 @@ index.html          Entrada do site: só encaminha para o login.html
 css/style.css       Estilos globais: cores, fontes, botões, layout (menu, cabeçalho,
                     rodapé), toasts e componentes usados em mais de uma tela
                     (indicadores, gauge do tambor, listas, impressão geral)
-js/storage.js       Dados no localStorage, nível do tambor e dados de demonstração
+js/storage.js       Dados no localStorage, nível do tambor, receita e dados de demonstração
 js/layout.js        Menu, cabeçalho, breadcrumb, rodapé, tema e proteção das páginas
-js/ui.js            Toasts, modal de confirmação, spinner, validações e formatação
+js/ui.js            Toasts, modal de confirmação, spinner nos botões, validações, formatação e cards
 js/apis.js          BrasilAPI, ViaCEP e API Ninjas
 js/empresa.js       Regras de CNPJ e CEP (cadastro da oficina e das coletoras)
 js/tabelas.js       Configuração padrão do DataTables
 js/config.js        Chave da API Ninjas
-assets/img/         Logo original, logo reduzida e ícone (gota)
+assets/img/         Logo completa (login e cadastro) e ícone da gota (menu e aba)
 ```
 
 Ordem em que cada página carrega os estilos: **Bootstrap → (DataTables) → `css/style.css` → `css/<pagina>.css`**. Assim a regra da página sempre pode ajustar a regra global.
